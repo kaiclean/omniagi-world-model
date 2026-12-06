@@ -81,7 +81,8 @@ def _probe(reg: Registry) -> CheckResult:
         )
     return CheckResult.passed(
         "routing.health_probe",
-        f"{len(available)}/{len(results)} seats reachable: {', '.join(available)}",
+        f"{len(available)}/{len(results)} seats usable (local seats TCP-probed, "
+        f"cloud seats by credential only): {', '.join(available)}",
     )
 
 

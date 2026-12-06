@@ -85,6 +85,17 @@ def test_health_check_warns_offline_rather_than_failing(
     assert health.check_health_probe().status is Status.WARN
 
 
+def test_offline_health_check_does_not_claim_reachability(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """A credential in the environment is not evidence that an endpoint answered."""
+    monkeypatch.setenv(health.CLOUD_CREDENTIAL_VARS[0], "not-a-real-key")
+    result = health.check_health_probe()
+    assert result.status is Status.PASS
+    assert "reachable" not in result.summary
+    assert "no endpoint contacted" in result.summary
+
+
 def test_unreachable_endpoint_is_reported_unreachable() -> None:
     assert health._tcp_reachable("http://127.0.0.1:1", timeout=0.2) is False
 

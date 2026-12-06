@@ -185,6 +185,10 @@ def check_health_probe(registry: Registry | None = None) -> CheckResult:
             "no engine seat is currently reachable - model calls must report a blocker",
             [h.reason for h in results[:3]],
         )
+    # Offline mode inspects environment variables only, so the message must not
+    # claim that any endpoint answered.
     return CheckResult.passed(
-        "routing.health_probe", f"{len(available)}/{len(results)} seats reachable"
+        "routing.health_probe",
+        f"{len(available)}/{len(results)} seats have a credential configured "
+        "(offline check, no endpoint contacted)",
     )
