@@ -101,7 +101,9 @@ def test_spec_claiming_ownership_rights_fails(temp_harness: Path) -> None:
 
 def test_removing_the_master_count_fails(temp_harness: Path) -> None:
     path = temp_harness / "WORLD_AGENTS.md"
-    text = path.read_text(encoding="utf-8").replace("**Count:** exactly 1", "**Count:** as many as needed")
+    text = path.read_text(encoding="utf-8").replace(
+        "**Count:** exactly 1", "**Count:** as many as needed"
+    )
     path.write_text(text, encoding="utf-8")
     result = constitution.check_single_master()
     assert result.status is Status.FAIL
@@ -111,7 +113,9 @@ def test_removing_the_master_count_fails(temp_harness: Path) -> None:
 def test_missing_subordination_marker_fails(temp_harness: Path) -> None:
     spec = temp_harness / "agents" / "scout.md"
     spec.write_text(
-        spec.read_text(encoding="utf-8").replace("Owned subroutine of OmniAGI", "Independent agent"),
+        spec.read_text(encoding="utf-8").replace(
+            "Owned subroutine of OmniAGI", "Independent agent"
+        ),
         encoding="utf-8",
     )
     result = constitution.check_single_master()
@@ -122,7 +126,9 @@ def test_missing_subordination_marker_fails(temp_harness: Path) -> None:
 def test_selfcheck_as_a_whole_fails_on_a_second_master(temp_harness: Path) -> None:
     """The end-to-end guarantee: `omniagi check` exits non-zero."""
     rogue = temp_harness / "agents" / "usurper.md"
-    rogue.write_text("# Agent: usurper\nOwned subroutine of OmniAGI.\nI am the master.\n", encoding="utf-8")
+    rogue.write_text(
+        "# Agent: usurper\nOwned subroutine of OmniAGI.\nI am the master.\n", encoding="utf-8"
+    )
     report = run_checks()
     assert not report.ok
     assert any(r.name == "constitution.single_master" for r in report.failed)

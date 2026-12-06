@@ -69,7 +69,9 @@ def test_orphan_spec_blocks_registration(temp_harness: Path) -> None:
     assert "unregistered" in str(excinfo.value)
 
 
-@pytest.mark.parametrize("bad_id", ["Line-Counter", "line counter", "LineCounter", "line/counter", ""])
+@pytest.mark.parametrize(
+    "bad_id", ["Line-Counter", "line counter", "LineCounter", "line/counter", ""]
+)
 def test_invalid_tool_ids_are_refused(temp_harness: Path, bad_id: str) -> None:
     with pytest.raises(extend.ExtensionError):
         extend.extend_tool(bad_id, "x", "y")

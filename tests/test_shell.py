@@ -57,7 +57,9 @@ def test_allowlist_applies_to_the_basename_not_the_path() -> None:
 
 def test_missing_binary_raises_rather_than_reporting_failure_as_output() -> None:
     with pytest.raises(shell.ShellError) as excinfo:
-        shell.run(["git-definitely-not-a-real-subcommand"], allow=["git-definitely-not-a-real-subcommand"])
+        shell.run(
+            ["git-definitely-not-a-real-subcommand"], allow=["git-definitely-not-a-real-subcommand"]
+        )
     assert "not found" in str(excinfo.value)
 
 

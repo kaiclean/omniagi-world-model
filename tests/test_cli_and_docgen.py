@@ -157,7 +157,9 @@ def test_regeneration_repairs_a_stale_block(temp_harness: Path) -> None:
 
 def test_prose_outside_the_markers_survives_regeneration(temp_harness: Path) -> None:
     target = temp_harness / "TOOLS.md"
-    target.write_text(target.read_text(encoding="utf-8") + "\nHand-written note.\n", encoding="utf-8")
+    target.write_text(
+        target.read_text(encoding="utf-8") + "\nHand-written note.\n", encoding="utf-8"
+    )
     docgen.generate()
     assert "Hand-written note." in target.read_text(encoding="utf-8")
 

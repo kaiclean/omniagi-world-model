@@ -103,16 +103,18 @@ def test_docgen_is_idempotent(temp_harness: Path) -> None:
 
 
 def test_registry_change_makes_docs_stale(temp_harness: Path) -> None:
-    _mutate(lambda data: data["tools"].append(
-        {
-            "id": "brand_new",
-            "name": "Brand new",
-            "spec": "tools/file_read.md",
-            "status": "active",
-            "script": None,
-            "notes": "temporary",
-        }
-    ))
+    _mutate(
+        lambda data: data["tools"].append(
+            {
+                "id": "brand_new",
+                "name": "Brand new",
+                "spec": "tools/file_read.md",
+                "status": "active",
+                "script": None,
+                "notes": "temporary",
+            }
+        )
+    )
     stale = docgen.generate(check_only=True)
     assert "TOOLS.md" in stale
     result = docgen.check_docs()
@@ -182,9 +184,7 @@ def test_broken_markdown_link_is_detected(temp_harness: Path) -> None:
 def test_hardcoded_host_path_is_detected(temp_harness: Path) -> None:
     """Regression guard for the original macOS-only paths."""
     offending = "/Users/" + "somebody/research/omniagi-world-model"
-    (temp_harness / "omniagi" / "legacy.py").write_text(
-        f'ROOT = "{offending}"\n', encoding="utf-8"
-    )
+    (temp_harness / "omniagi" / "legacy.py").write_text(f'ROOT = "{offending}"\n', encoding="utf-8")
     result = integrity.check_no_hardcoded_paths()
     assert result.status is Status.FAIL
     assert any("legacy.py" in d for d in result.details)

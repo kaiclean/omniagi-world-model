@@ -37,9 +37,7 @@ def test_cloud_seat_without_credentials_is_unavailable(
     assert "credential" in probe.reason
 
 
-def test_cloud_seat_with_credential_is_available(
-    registry, monkeypatch: pytest.MonkeyPatch
-) -> None:
+def test_cloud_seat_with_credential_is_available(registry, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv(health.CLOUD_CREDENTIAL_VARS[0], "not-a-real-key")
     cloud = next(seat for seat in registry.seats if seat["tier"] != "local")
     assert health.probe_seat(cloud).available is True
@@ -146,9 +144,7 @@ def test_watchdog_resets_backoff_after_recovery(temp_harness: Path) -> None:
 
 def test_watchdog_strict_mode_treats_warnings_as_failures(temp_harness: Path) -> None:
     """Warnings are tolerable by default and fatal when explicitly requested."""
-    config = watchdog.WatchdogConfig(
-        strict=True, log_path=temp_harness / "memory" / "watchdog.log"
-    )
+    config = watchdog.WatchdogConfig(strict=True, log_path=temp_harness / "memory" / "watchdog.log")
     lenient = watchdog.WatchdogConfig(log_path=temp_harness / "memory" / "watchdog.log")
     from omniagi.selfcheck import run_checks
 

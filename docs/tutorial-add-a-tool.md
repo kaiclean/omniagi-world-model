@@ -39,7 +39,7 @@ Create `omniagi/line_counter.py`:
 
 from __future__ import annotations
 
-from omniagi.hashing import _resolve_inside_root   # reuses the traversal guard
+from omniagi.hashing import _resolve_inside_root  # reuses the traversal guard
 
 
 class LineCountError(RuntimeError):
