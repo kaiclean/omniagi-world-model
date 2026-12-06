@@ -1,20 +1,20 @@
 [build-system]
-requires = ["setuptools>=68", "wheel"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "omniagi"
-version = "1.0.0"
-description = "OmniAGI world-model harness: a single-master, self-extending, self-verifying agent harness."
+version = "0.1.0"
+description = "A self-verifying agent harness: a JSON registry of agents, tools and model seats, plus a CLI that checks the code and docs against it."
 readme = "README.md"
 requires-python = ">=3.10"
-license = { file = "LICENSE" }
+license = "MIT"
+license-files = ["LICENSE"]
 authors = [{ name = "kaiclean" }]
-keywords = ["agents", "world-model", "moe", "routing", "harness"]
+keywords = ["agents", "llm", "harness", "routing", "cli", "verification"]
 classifiers = [
-  "Development Status :: 4 - Beta",
+  "Development Status :: 3 - Alpha",
   "Intended Audience :: Developers",
-  "License :: OSI Approved :: MIT License",
   "Programming Language :: Python :: 3.10",
   "Programming Language :: Python :: 3.11",
   "Programming Language :: Python :: 3.12",
@@ -38,6 +38,8 @@ omniagi = "omniagi.cli:main"
 [project.urls]
 Homepage = "https://github.com/kaiclean/omniagi-world-model"
 Source = "https://github.com/kaiclean/omniagi-world-model"
+Changelog = "https://github.com/kaiclean/omniagi-world-model/blob/main/CHANGELOG.md"
+Issues = "https://github.com/kaiclean/omniagi-world-model/issues"
 
 [tool.setuptools]
 packages = ["omniagi"]
