@@ -6,9 +6,18 @@ works, and make CI fail when it stops working.
 
 ## Setup
 
+With [uv](https://docs.astral.sh/uv/) (what CI uses, installs the exact
+versions in `uv.lock`):
+
+```bash
+make install            # uv sync --locked --extra dev
+uvx pre-commit install --hook-type pre-commit --hook-type pre-push   # optional, recommended
+```
+
+Without uv, plain pip works too (unpinned versions):
+
 ```bash
 python3 -m pip install -e ".[dev]"
-pre-commit install     # optional but recommended
 ```
 
 The harness itself has **no runtime dependencies** — it runs on the standard
@@ -69,12 +78,26 @@ evidence goes stale.
 ## Before you push
 
 ```bash
-ruff check . && ruff format --check .
-mypy
-pytest
-omniagi check
-omniagi docs --check
+make lint                # ruff check + ruff format --check
+make typecheck           # mypy
+make test                # pytest with coverage
+make check               # omniagi check + omniagi docs --check
+make build               # sdist + wheel
 git status --short       # must be empty
 ```
 
-CI runs exactly these on Ubuntu and macOS across Python 3.10–3.13.
+`make all` runs the first five in order. CI runs the same commands (tests on
+Ubuntu and macOS across Python 3.10–3.13), plus a wheel smoke test, a
+`gitleaks` history scan, `pip-audit` and CodeQL.
+
+## Changelog and releases
+
+User-visible changes get a line under *Unreleased* in
+[CHANGELOG.md](CHANGELOG.md). To release: move those lines under a new version
+heading, bump `version` in `pyproject.toml` and `omniagi/__init__.py`, merge,
+then tag `vX.Y.Z` on `main` and publish a GitHub release with the same notes.
+
+## Reporting bugs and security issues
+
+Use the issue templates for bugs and feature requests. Security problems go
+through private reporting; see [SECURITY.md](SECURITY.md).

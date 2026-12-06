@@ -97,7 +97,7 @@ Start with [docs/tutorial-add-a-tool.md](docs/tutorial-add-a-tool.md), then read
 
 ## Origin
 
-Built from the recursive OmniAGI execution prompt in `ENHANCED_PROMPT.md`.
+Built from the recursive OmniAGI execution prompt in `docs/history/origin-prompt.md`.
 Machine-local paths and host state belong in `memory/local.md` (gitignored); see
 the tracked template beside it.
 
