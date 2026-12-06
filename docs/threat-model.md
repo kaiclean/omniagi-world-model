@@ -88,9 +88,22 @@ inherited.
 ### T8 — Supply chain
 A malicious dependency or a mutated GitHub Action tag.
 
-**Mitigations.** The harness has **zero runtime dependencies**. CI pins every
-action to a full commit SHA, sets `permissions: contents: read`, and runs
-`pip-audit` on the dev extras.
+**Mitigations.** The harness has **zero runtime dependencies**. The dev
+toolchain is pinned in `uv.lock` and CI installs it with `uv sync --locked`.
+CI pins every action to a full commit SHA, sets `permissions: contents: read`,
+runs `pip-audit` on the locked dependencies, runs CodeQL, and scans the full
+git history with `gitleaks`. Dependabot proposes updates for the lockfile,
+actions and pre-commit hooks, so pins do not silently rot.
+
+### T9 — Secrets committed by a contributor or the agent
+A key pasted into a file, or written there by an agent, is public as soon as
+it is pushed.
+
+**Mitigations.** `.env` and `.env.*` are gitignored (only `.env.example`, with
+placeholders, is tracked). A `gitleaks` pre-commit hook blocks the commit
+locally, and the CI `secrets` job fails the build if any commit in history
+matches. This is detection, not prevention: a leaked key must still be
+rotated.
 
 ## Explicit non-goals
 

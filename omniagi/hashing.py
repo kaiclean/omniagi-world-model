@@ -75,9 +75,7 @@ def build_manifest(registry: Registry | None = None) -> dict[str, Any]:
         except HashError:
             missing.append(rel)
     if missing:
-        raise HashError(
-            "cannot build manifest, constitution files missing: " + ", ".join(missing)
-        )
+        raise HashError("cannot build manifest, constitution files missing: " + ", ".join(missing))
     return {
         "algorithm": "sha256",
         "generated_on": date.today().isoformat(),
@@ -106,7 +104,12 @@ def diff_manifest(registry: Registry | None = None) -> dict[str, list[str]]:
     reg = registry or load_registry()
     recorded = read_manifest()
     if recorded is None:
-        return {"missing_manifest": ["memory/manifest.json"], "changed": [], "added": [], "removed": []}
+        return {
+            "missing_manifest": ["memory/manifest.json"],
+            "changed": [],
+            "added": [],
+            "removed": [],
+        }
 
     recorded_files: dict[str, str] = recorded.get("files", {})
     changed: list[str] = []

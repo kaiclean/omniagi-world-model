@@ -119,9 +119,7 @@ def probe_seat(seat: dict[str, Any], probe_network: bool = False) -> SeatHealth:
             seat["engine"],
             seat["tier"],
             False,
-            "no cloud credential in environment ("
-            + ", ".join(CLOUD_CREDENTIAL_VARS)
-            + ")",
+            "no cloud credential in environment (" + ", ".join(CLOUD_CREDENTIAL_VARS) + ")",
         )
     return SeatHealth(
         seat["id"], seat["engine"], seat["tier"], True, f"credential present via {credential}"
@@ -177,7 +175,9 @@ def check_health_probe(registry: Registry | None = None) -> CheckResult:
         if h.available and not h.reason
     ]
     if errors:
-        return CheckResult.failed("routing.health_probe", "seat probe reported unfounded availability", errors)
+        return CheckResult.failed(
+            "routing.health_probe", "seat probe reported unfounded availability", errors
+        )
     available = [h.seat_id for h in results if h.available]
     if not available:
         return CheckResult.warned(
@@ -185,6 +185,10 @@ def check_health_probe(registry: Registry | None = None) -> CheckResult:
             "no engine seat is currently reachable - model calls must report a blocker",
             [h.reason for h in results[:3]],
         )
+    # Offline mode inspects environment variables only, so the message must not
+    # claim that any endpoint answered.
     return CheckResult.passed(
-        "routing.health_probe", f"{len(available)}/{len(results)} seats reachable"
+        "routing.health_probe",
+        f"{len(available)}/{len(results)} seats have a credential configured "
+        "(offline check, no endpoint contacted)",
     )

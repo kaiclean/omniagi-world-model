@@ -110,7 +110,11 @@ def extend_tool(
     spec_path = resolve(spec_rel)
     if spec_path.exists():
         raise ExtensionError(f"spec already exists on disk but is unregistered: {spec_rel}")
-    invoke = f"- CLI: `python3 -m omniagi.{Path(script).stem}`" if script else "- (document the invocation)"
+    invoke = (
+        f"- CLI: `python3 -m omniagi.{Path(script).stem}`"
+        if script
+        else "- (document the invocation)"
+    )
     spec_path.parent.mkdir(parents=True, exist_ok=True)
     spec_path.write_text(
         SPEC_TEMPLATE.format(
@@ -155,7 +159,11 @@ def extend_tool(
         raise ExtensionError(f"registry became invalid after extension: {exc}") from exc
     entry = reloaded.tool(tool_id)
     spec_body = spec_path.read_text(encoding="utf-8")
-    verified = entry is not None and tool_id in spec_body and f"`{tool_id}`" in resolve("TOOLS.md").read_text(encoding="utf-8")
+    verified = (
+        entry is not None
+        and tool_id in spec_body
+        and f"`{tool_id}`" in resolve("TOOLS.md").read_text(encoding="utf-8")
+    )
     report.verified = bool(verified)
     report.step(f"5. verified by read-back: {report.verified}")
     if not report.verified:

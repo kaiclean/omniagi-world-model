@@ -73,7 +73,9 @@ def check_single_master(registry: Registry | None = None) -> CheckResult:
 
     for agent in reg.agents:
         if agent.get("role") != "specialist":
-            errors.append(f"agent '{agent['id']}' has role '{agent.get('role')}', expected 'specialist'")
+            errors.append(
+                f"agent '{agent['id']}' has role '{agent.get('role')}', expected 'specialist'"
+            )
         if agent["id"] == reg.master["id"]:
             errors.append(f"agent '{agent['id']}' collides with the master id")
 
@@ -96,9 +98,7 @@ def check_single_master(registry: Registry | None = None) -> CheckResult:
     for agent in reg.agents:
         spec = resolve(agent["spec"])
         if spec.is_file() and SUBORDINATION_MARKER not in spec.read_text(encoding="utf-8"):
-            errors.append(
-                f"{agent['spec']}: missing subordination marker '{SUBORDINATION_MARKER}'"
-            )
+            errors.append(f"{agent['spec']}: missing subordination marker '{SUBORDINATION_MARKER}'")
 
     return CheckResult.from_errors(
         "constitution.single_master",

@@ -80,7 +80,9 @@ def _probe(reg: Registry) -> CheckResult:
             [h.reason for h in results],
         )
     return CheckResult.passed(
-        "routing.health_probe", f"{len(available)}/{len(results)} seats reachable: {', '.join(available)}"
+        "routing.health_probe",
+        f"{len(available)}/{len(results)} seats usable (local seats TCP-probed, "
+        f"cloud seats by credential only): {', '.join(available)}",
     )
 
 
@@ -106,8 +108,12 @@ def _check_seat_freshness(reg: Registry) -> CheckResult:
     if errors:
         return CheckResult.failed(name, "seat provenance is malformed", errors)
     if stale:
-        return CheckResult.warned(name, "engine-seat evidence is stale - re-verify the ranking", stale)
-    return CheckResult.passed(name, f"all {len(reg.seats)} seats have evidence newer than {limit} days")
+        return CheckResult.warned(
+            name, "engine-seat evidence is stale - re-verify the ranking", stale
+        )
+    return CheckResult.passed(
+        name, f"all {len(reg.seats)} seats have evidence newer than {limit} days"
+    )
 
 
 def format_report(report: Report, verbose: bool = False) -> str:
@@ -119,9 +125,7 @@ def format_report(report: Report, verbose: bool = False) -> str:
                 lines.append(f"         - {detail}")
     lines.append("=" * 60)
     counts = report.to_dict()["counts"]
-    lines.append(
-        f"pass={counts['pass']} warn={counts['warn']} fail={counts['fail']}"
-    )
+    lines.append(f"pass={counts['pass']} warn={counts['warn']} fail={counts['fail']}")
     lines.append(f"RESULT: {'PASS' if report.ok else 'FAIL'}")
     return "\n".join(lines)
 
@@ -132,7 +136,9 @@ def main(argv: list[str] | None = None) -> int:
 
     parser = argparse.ArgumentParser(description="Verify the OmniAGI harness (read-only).")
     parser.add_argument("--json", action="store_true", help="emit machine-readable JSON")
-    parser.add_argument("--verbose", "-v", action="store_true", help="show details for passing checks")
+    parser.add_argument(
+        "--verbose", "-v", action="store_true", help="show details for passing checks"
+    )
     parser.add_argument(
         "--probe-network",
         action="store_true",

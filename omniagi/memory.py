@@ -146,8 +146,7 @@ def check_memory_expiry(today: date | None = None) -> CheckResult:
     soon = [
         f"{entry.id}: expires {entry.expires} ({entry.days_remaining(now)} days)"
         for entry in entries
-        if entry.expires is not None
-        and entry.expires <= now + timedelta(days=WARN_WINDOW_DAYS)
+        if entry.expires is not None and entry.expires <= now + timedelta(days=WARN_WINDOW_DAYS)
     ]
     if soon:
         return CheckResult.warned(name, "MEMORY.md facts are approaching expiry", soon)

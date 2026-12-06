@@ -1,0 +1,24 @@
+name: Feature request
+description: Propose a new check, tool or command.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What can't you do today, or what claim isn't checked yet?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: How would you know it works? Name the check or test that would prove it.
+    validations:
+      required: true
+  - type: checkboxes
+    id: constitution
+    attributes:
+      label: Constitution
+      options:
+        - label: This changes a constitution file or non-negotiable, so it needs an ADR in docs/adr/.
