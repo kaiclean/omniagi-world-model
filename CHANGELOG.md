@@ -67,7 +67,7 @@ author.
   an API-key variable; it now says a credential is configured and that no
   endpoint was contacted.
 - Package metadata uses an SPDX license expression.
-- `ENHANCED_PROMPT.md` moved to `docs/history/origin-prompt.md`, labelled as a
+- ENHANCED_PROMPT.md moved to `docs/history/origin-prompt.md`, labelled as a
   historical record.
 - Ran `ruff format` across the codebase (no behaviour change).
 
@@ -75,7 +75,7 @@ author.
 
 - `requirements.txt` and `requirements-dev.txt` (`pyproject.toml` and
   `uv.lock` replace them).
-- `.github/workflows/hello.yml`, a one-off CI debugging probe.
+- .github/workflows/hello.yml, a one-off CI debugging probe.
 
 [Unreleased]: https://github.com/kaiclean/omniagi-world-model/compare/v0.1.0...HEAD
 [0.1.0]: https://github.com/kaiclean/omniagi-world-model/releases/tag/v0.1.0
