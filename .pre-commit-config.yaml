@@ -1,25 +1,37 @@
 # Mirrors .github/workflows/ci.yml so drift is caught locally, before CI.
-#   pip install pre-commit && pre-commit install
+# Hook versions match uv.lock; Dependabot keeps both current.
+#   uv sync --extra dev && uvx pre-commit install --hook-type pre-commit --hook-type pre-push
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
-    rev: v5.0.0
+    rev: v6.0.0
     hooks:
       - id: check-json
       - id: check-yaml
+      - id: check-toml
       - id: check-merge-conflict
       - id: check-added-large-files
       - id: detect-private-key
+      # Constitution files are hash-locked in memory/manifest.json; changing them,
+      # even whitespace, needs an ADR and 'omniagi hash --write-manifest'.
       - id: end-of-file-fixer
+        exclude: &constitution ^(OmniAGI\.md|WORLD_AGENTS\.md|TOOLS\.md|MEMORY\.md|workflows/.*\.md)$
       - id: trailing-whitespace
+        exclude: *constitution
+
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.28.0
+    hooks:
+      - id: gitleaks
 
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.6.9
+    rev: v0.17.6
     hooks:
-      - id: ruff
+      - id: ruff-check
         args: [--fix]
+      - id: ruff-format
 
   - repo: https://github.com/pre-commit/mirrors-mypy
-    rev: v1.11.2
+    rev: v2.4.1
     hooks:
       - id: mypy
         files: ^omniagi/
