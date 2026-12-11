@@ -41,8 +41,8 @@ when they do. This repo makes that drift a CI failure:
 
 ## Status and limits
 
-- Version 1.0.0, classifier "Beta" (`pyproject.toml`). About 4,900 lines of
-  Python, 13 test files, CI on Python 3.10 to 3.13 (Ubuntu and macOS).
+- Version 1.0.0, classifier "Beta" (`pyproject.toml`). About 5,300 lines of
+  Python including tests, 13 test files, CI on Python 3.10 to 3.13 (Ubuntu and macOS).
 - Scope: the Top-10 engine list in `registry/harness.json` is a shortlist built
   from catalog capability flags, with provenance recorded per seat. It is not a
   benchmark.
@@ -83,12 +83,8 @@ The legacy `scripts/*.py` entry points still work as thin wrappers.
 
 ## How it works
 
-`registry/harness.json` is the single source of truth for tools, agents, engine
-seats, routing rules and the non-negotiables. Every markdown table describing
-that data is generated from it, and CI fails when a generated block is stale —
-so the registry and the documentation cannot silently disagree.
-
-See [docs/explanation/architecture.md](docs/explanation/architecture.md).
+[docs/explanation/architecture.md](docs/explanation/architecture.md) describes
+the modules and why the registry comes first.
 
 ## Layout
 
@@ -96,13 +92,13 @@ See [docs/explanation/architecture.md](docs/explanation/architecture.md).
 registry/                  # harness.json (source of truth) + JSON Schema
 omniagi/                   # the executable harness (zero runtime dependencies)
 tests/                     # pytest: goldens, negative tests, round-trips
-OmniAGI.md                 # master identity + ownership
-WORLD_AGENTS.md            # constitution (NOT AGENTS.md - Hermes-protected name)
+OmniAGI.md                 # the master agent's identity and ownership rules
+WORLD_AGENTS.md            # the rules every agent follows (not AGENTS.md, a name Hermes reserves)
 MEMORY.md + memory/        # durable world state, changelog, hash manifest
 TOOLS.md + tools/          # tool registry + specs
 workflows/                 # agent-loop, tool-extension, model-routing, memory-consolidation
-harnesses/                 # Top-10 agentic MoE engine seats
-agents/                    # specialist subroutines (owned by master)
+harnesses/                 # the ten engine seats (models the harness can call)
+agents/                    # specialist roles, owned by the master agent
 docs/                      # how-to, reference, explanation (see docs/README.md), ADRs
 deploy/                    # systemd and launchd units for the watchdog
 scripts/                   # thin wrappers over the omniagi CLI
@@ -128,8 +124,8 @@ Every push runs, across Python 3.10–3.13 on Ubuntu and macOS:
 - the full test suite with coverage;
 - `ruff`, `mypy`, and a dependency audit;
 - `omniagi check` and `omniagi docs --check`;
-- an assertion that the hasher emits **64 hexadecimal characters** and exits
-  non-zero on a missing file — the previous CI checked only the exit status, and
+- an assertion that the hasher emits 64 hexadecimal characters and exits
+  non-zero on a missing file. An earlier CI checked only the exit status, and
   the tool it "verified" printed an error and exited `0`;
 - a guarantee that verification did not modify the working tree.
 
@@ -143,11 +139,9 @@ Start with [docs/how-to/add-a-tool.md](docs/how-to/add-a-tool.md), then read
 
 ## Origin
 
-Built from the recursive OmniAGI execution prompt in `ENHANCED_PROMPT.md`.
-Machine-local paths and host state belong in `memory/local.md` (gitignored); see
-the tracked template beside it.
-
-GitHub: https://github.com/kaiclean/omniagi-world-model
+The repo started from the prompt kept in `ENHANCED_PROMPT.md`. Machine-local
+paths and host state belong in `memory/local.md` (gitignored); see the tracked
+template beside it.
 
 ## License
 
