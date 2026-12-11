@@ -12,8 +12,9 @@ $ omniagi route "fix the failing test" --explain
 specialist  : coder
 seat        : qwen3.6-35b-a3b (Qwen3.6-35B-A3B)
 confidence  : 0.3286
-rationale   : 'fix the failing test' scored 4 for coder (priority 20; signals: fix=4);
-              confidence 0.3286 < 0.45 so starting at the cheapest ladder seat
+rationale   : 'fix the failing test' scored 4 for coder (priority 20;
+              signals: fix=4); confidence 0.3286 < 0.45 so starting at
+              the cheapest ladder seat
 ```
 
 **About the name.** In this design one agent, called OmniAGI, makes the
