@@ -1,13 +1,27 @@
 # OmniAGI World Model Harness
 
-A small, dependency-free Python harness that keeps an agent's description of
-itself (tools, specialists, engine seats, rules) in one machine-readable
-registry, and checks every claim about it with code instead of prose.
+A small Python tool with no runtime dependencies. It keeps the description of
+an agent setup (its tools, specialist roles, models and rules) in one JSON
+registry, generates the documentation tables from that file, and fails CI when
+the two disagree.
 
-> Exactly **one** master: **OmniAGI**. Top-10 MoE/agentic engines are owned
-> seats, not peer AGIs. That is not a slogan; it is
-> [an enforced structural invariant](docs/adr/0001-single-master-authority.md)
-> with tests that prove the check fails when a second master is injected.
+It also routes a task to a specialist and a model, and shows why:
+
+```text
+$ omniagi route "fix the failing test" --explain
+specialist  : coder
+seat        : qwen3.6-35b-a3b (Qwen3.6-35B-A3B)
+confidence  : 0.3286
+rationale   : 'fix the failing test' scored 4 for coder (priority 20; signals: fix=4);
+              confidence 0.3286 < 0.45 so starting at the cheapest ladder seat
+```
+
+**About the name.** In this design one agent, called OmniAGI, makes the
+decisions. The ten models in the registry are "seats" it can call, not agents
+of their own. A check enforces that there is exactly one master, and a test
+proves the check fails when a second one is added
+([ADR 0001](docs/adr/0001-single-master-authority.md)). It is a harness for
+experiments, not an AGI.
 
 ## The problem it solves
 
@@ -28,7 +42,7 @@ when they do. This repo makes that drift a CI failure:
 ## Status and limits
 
 - Version 1.0.0, classifier "Beta" (`pyproject.toml`). About 4,900 lines of
-  Python, 11 test files, CI on Python 3.10 to 3.13 (Ubuntu and macOS).
+  Python, 13 test files, CI on Python 3.10 to 3.13 (Ubuntu and macOS).
 - Scope: the Top-10 engine list in `registry/harness.json` is a shortlist built
   from catalog capability flags, with provenance recorded per seat. It is not a
   benchmark.
